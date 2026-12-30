@@ -1,0 +1,360 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-oswald), ui-sans-serif, system-ui, sans-serif;
+  --color-himatik-blue: #0093dd;
+  --color-himatik-dark: #1f1a17;
+  --color-himatik-gray: #dededc;
+  --color-himatik-white: #ffffff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #ffffff;
+  color: #1f1a17;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-oswald), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Styling konten Lexical RichText dari CMS */
+.prose-himatik {
+  color: #1f1a17;
+  line-height: 1.75;
+  font-size: 1rem;
+}
+
+.prose-himatik p {
+  margin-bottom: 1rem;
+}
+
+.prose-himatik h2,
+.prose-himatik h3,
+.prose-himatik h4 {
+  font-family: var(--font-oswald), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  color: #1f1a17;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+.prose-himatik h2 {
+  font-size: 1.5rem;
+}
+
+.prose-himatik h3 {
+  font-size: 1.25rem;
+}
+
+.prose-himatik ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.prose-himatik ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.prose-himatik li {
+  margin-bottom: 0.35rem;
+}
+
+.prose-himatik a {
+  color: #0093dd;
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+.prose-himatik blockquote {
+  border-left: 4px solid #0093dd;
+  padding-left: 1rem;
+  margin: 1.25rem 0;
+  color: #1f1a17;
+  background-color: #f8f9fa;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+/* Animasi latar belakang bertema Informatika */
+@keyframes himatik-marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes himatik-marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes himatik-packet-x {
+  0% {
+    transform: translate3d(-20%, 0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(120%, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes himatik-binary-fall {
+  0% {
+    transform: translate3d(0, -50%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0%, 0);
+  }
+}
+
+@keyframes himatik-grid-drift {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 48px 48px;
+  }
+}
+
+@keyframes himatik-node-pulse {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.35);
+  }
+}
+
+.animate-himatik-marquee-left {
+  animation: himatik-marquee-left 36s linear infinite;
+  will-change: transform;
+}
+
+.animate-himatik-marquee-left-slow {
+  animation: himatik-marquee-left 52s linear infinite;
+  will-change: transform;
+}
+
+.animate-himatik-marquee-right {
+  animation: himatik-marquee-right 44s linear infinite;
+  will-change: transform;
+}
+
+.animate-himatik-packet-1 {
+  animation: himatik-packet-x 7s linear infinite;
+  will-change: transform, opacity;
+}
+
+.animate-himatik-packet-2 {
+  animation: himatik-packet-x 10s linear 2.5s infinite;
+  will-change: transform, opacity;
+}
+
+.animate-himatik-packet-3 {
+  animation: himatik-packet-x 8.5s linear 4.5s infinite;
+  will-change: transform, opacity;
+}
+
+.animate-himatik-fall-1 {
+  animation: himatik-binary-fall 18s linear infinite;
+  will-change: transform;
+}
+
+.animate-himatik-fall-2 {
+  animation: himatik-binary-fall 24s linear -6s infinite;
+  will-change: transform;
+}
+
+.animate-himatik-fall-3 {
+  animation: himatik-binary-fall 21s linear -11s infinite;
+  will-change: transform;
+}
+
+.animate-himatik-grid {
+  animation: himatik-grid-drift 14s linear infinite;
+}
+
+.animate-himatik-node {
+  animation: himatik-node-pulse 3.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes himatik-orbit-cw {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes himatik-orbit-ccw {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes himatik-enter-pulse {
+  0% {
+    transform: scale(0.76);
+    opacity: 0.72;
+  }
+  70% {
+    opacity: 0.2;
+  }
+  100% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+}
+
+.animate-himatik-orbit-cw {
+  animation: himatik-orbit-cw 38s linear infinite;
+  will-change: transform;
+}
+
+.animate-himatik-orbit-ccw {
+  animation: himatik-orbit-ccw 28s linear infinite;
+  will-change: transform;
+}
+
+.animate-himatik-enter-pulse {
+  animation: himatik-enter-pulse 3.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-himatik-enter-pulse-delay {
+  animation: himatik-enter-pulse 3.6s cubic-bezier(0.16, 1, 0.3, 1) 1.8s infinite;
+  will-change: transform, opacity;
+}
+
+.animate-himatik-enter-burst {
+  animation: himatik-enter-pulse 0.85s cubic-bezier(0.16, 1, 0.3, 1) 1 forwards;
+}
+
+/* Animasi Paket Gabungan untuk Foto Unggahan */
+@keyframes himatik-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes himatik-scanline {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(420%);
+    opacity: 0;
+  }
+}
+
+@keyframes himatik-ken-burns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-1%, -1%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes himatik-lightbox-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-himatik-shimmer {
+  animation: himatik-shimmer 1.5s ease-in-out infinite;
+}
+
+.group:hover .group-hover\:animate-himatik-scanline,
+.group:focus-visible .group-focus-visible\:animate-himatik-scanline {
+  animation: himatik-scanline 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+}
+
+.animate-himatik-ken-burns {
+  animation: himatik-ken-burns 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-himatik-lightbox-in {
+  animation: himatik-lightbox-in 0.25s ease-out 1 forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-himatik-marquee-left,
+  .animate-himatik-marquee-left-slow,
+  .animate-himatik-marquee-right,
+  .animate-himatik-packet-1,
+  .animate-himatik-packet-2,
+  .animate-himatik-packet-3,
+  .animate-himatik-fall-1,
+  .animate-himatik-fall-2,
+  .animate-himatik-fall-3,
+  .animate-himatik-grid,
+  .animate-himatik-node,
+  .animate-himatik-orbit-cw,
+  .animate-himatik-orbit-ccw,
+  .animate-himatik-enter-pulse,
+  .animate-himatik-enter-pulse-delay,
+  .animate-himatik-enter-burst,
+  .animate-himatik-shimmer,
+  .animate-himatik-ken-burns,
+  .animate-himatik-lightbox-in {
+    animation: none !important;
+  }
+}
