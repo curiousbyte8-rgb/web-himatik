@@ -27,7 +27,8 @@ export const AnimatedPhoto: React.FC<AnimatedPhotoProps> = ({
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50, hovering: false })
 
   useEffect(() => {
-    if (imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0) {
+    const img = imgRef.current
+    if (img && img.complete) {
       setLoaded(true)
     }
   }, [src])
@@ -36,6 +37,17 @@ export const AnimatedPhoto: React.FC<AnimatedPhotoProps> = ({
     const el = containerRef.current
     if (!el) return
 
+    if (typeof IntersectionObserver === 'undefined') {
+      setInView(true)
+      return
+    }
+
+    const rect = el.getBoundingClientRect()
+    if (rect.top < window.innerHeight + 100 && rect.bottom > -100) {
+      setInView(true)
+      return
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting) {
@@ -43,11 +55,20 @@ export const AnimatedPhoto: React.FC<AnimatedPhotoProps> = ({
           observer.disconnect()
         }
       },
-      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' },
+      { threshold: 0.01, rootMargin: '80px 0px 80px 0px' },
     )
 
     observer.observe(el)
-    return () => observer.disconnect()
+
+    // Fallback agar foto tidak pernah terjebak opacity-0 di browser HP tertentu
+    const fallbackTimer = window.setTimeout(() => {
+      setInView(true)
+    }, 1200)
+
+    return () => {
+      observer.disconnect()
+      window.clearTimeout(fallbackTimer)
+    }
   }, [])
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
